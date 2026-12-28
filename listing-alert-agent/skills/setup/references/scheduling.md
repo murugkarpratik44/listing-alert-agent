@@ -22,7 +22,11 @@ Create at https://claude.ai/code/routines, or with `/schedule` in Claude Code.
 A cloud session does not install plugins, even ones a repository turns on in `.claude/settings.json` (Claude Code cloud environments documentation, "What carries over from your setup", checked 2026-10-17). The routine therefore gets the plugin files in one of two ways:
 
 1. **Attach the plugin repository** (`murugkarpratik44/listing-alert-agent`) as a second repository, if the routine's repository picker offers it. A user can also fork it and attach the fork (sync the fork occasionally).
-2. **Download the runtime files**: the prompt fetches the files listed in `listing-alert-agent/runtime-manifest.txt` from `raw.githubusercontent.com`, which the default network setting allows for public repositories.
+2. **Download the runtime files**: the prompt fetches the files listed in `listing-alert-agent/runtime-manifest.txt` from `raw.githubusercontent.com`, which the default network setting allows for public repositories. The addresses name one full commit (v0.3.0), so the files cannot change after the user creates the schedule. Never replace the commit with `main` or another branch name.
+
+The two ways differ: an attached repository is read as it is at the time of each run, so it follows later changes. A user who wants fixed files attaches their own fork and syncs it only after reading the changes, or uses the download.
+
+To update a schedule that downloads: read the changelog, then replace the commit in the prompt with the one for the new release.
 
 ### Alert run prompt
 
@@ -30,8 +34,8 @@ A cloud session does not install plugins, even ones a repository turns on in `.c
 Run one listing-alert-agent alert pass for the state repository <owner>/<repo> in this session.
 Plugin files: if a listing-alert-agent repository is in this session, use its listing-alert-agent/ folder as the
 plugin root. Otherwise download every path in
-https://raw.githubusercontent.com/murugkarpratik44/listing-alert-agent/main/listing-alert-agent/runtime-manifest.txt
-from https://raw.githubusercontent.com/murugkarpratik44/listing-alert-agent/main/listing-alert-agent/<path>
+https://raw.githubusercontent.com/murugkarpratik44/listing-alert-agent/cfe33139e0ccb12cb51ad5cfebf113bafd96d0c3/listing-alert-agent/runtime-manifest.txt
+from https://raw.githubusercontent.com/murugkarpratik44/listing-alert-agent/cfe33139e0ccb12cb51ad5cfebf113bafd96d0c3/listing-alert-agent/<path>
 into ./laa-plugin/<path> and use ./laa-plugin as the plugin root.
 Then follow <plugin root>/skills/run-alerts/SKILL.md exactly, reading ${CLAUDE_PLUGIN_ROOT} as the plugin root.
 Send alerts only to the owner email in config/profile.yaml. Never visit listing websites.
