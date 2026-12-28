@@ -2,6 +2,10 @@
 
 All notable changes are recorded here. Format: version, date, changes. Versions follow semantic versioning.
 
+## Unreleased
+
+- Security: the scheduled-run prompts download the plugin files from one fixed commit instead of the `main` branch, so a later change to the repository cannot alter an existing schedule. Schedules created earlier keep the old address: replace `main` in their prompt with the commit in `scheduling.md`.
+
 ## 0.3.0 – 2026-10-17
 
 - New skill `dashboard`: a private claude.ai dashboard (Dashboard artifact type) with headline figures, a map of listing areas, a shortlist tracker, a searchable listings table and a chart of alert runs. Alert runs refresh it when something changes and at least once a day; `dashboard.url` and `dashboard.refresh` in the profile.

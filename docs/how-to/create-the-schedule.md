@@ -41,7 +41,7 @@ If any of these is missing, open the run from the routine page to read what happ
 
 ## Why the plugin repository is attached
 
-A cloud session doesn't install plugins. The routine therefore reads the plugin's files directly from its repository, or downloads the files listed in `runtime-manifest.txt`.
+A cloud session doesn't install plugins. The routine therefore reads the plugin's files directly from its repository, or downloads the files listed in `runtime-manifest.txt`. The download names one fixed commit, so later changes to the repository don't reach your schedule until you update the prompt. An attached repository is read as it is at each run; attach your own fork if you want to control when it changes.
 
 ## Running on your own computer instead
 
